@@ -95,7 +95,7 @@ export const projects: Project[] = [
   {
     id: "meeting-copilot",
     name: "Meeting Copilot — live translation and answer suggestions for calls",
-    owner: "Own product on the Agensi marketplace",
+    owner: "Open source",
     period: "2026",
     role: "Author",
     description:
@@ -107,8 +107,8 @@ export const projects: Project[] = [
       "Glass-style Chrome side panel for Google Meet, a work-brief import so suggestions can draw on the speaker's recent work, and right-to-left language support.",
     ],
     stack: ["Python", "aiohttp", "WebSockets", "MLX", "faster-whisper", "Claude API", "OpenAI API", "Gemini API", "Chrome extension"],
-    links: [{ label: "Agensi", href: "https://www.agensi.io" }],
-    branch: "freelance",
+    links: [{ label: "GitHub", href: "https://github.com/KianooshSoleimani/meeting-copilot" }],
+    branch: "oss",
     featured: true,
   },
   {
