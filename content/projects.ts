@@ -93,6 +93,25 @@ export const projects: Project[] = [
     branch: "freelance",
   },
   {
+    id: "meeting-copilot",
+    name: "Meeting Copilot — live translation and answer suggestions for calls",
+    owner: "Open source",
+    period: "2026",
+    role: "Author",
+    description:
+      "A local desktop tool that listens to an English meeting, shows a live translation in your own language and, only when you ask, suggests what to say next, using the AI of your choice.",
+    highlights: [
+      "On-device speech recognition (Parakeet / Whisper on Apple Silicon, faster-whisper elsewhere); audio never leaves the machine.",
+      "One interface for 13 AI back-ends: Claude (CLI or API), ChatGPT, OpenAI, Gemini, DeepSeek, Mistral, OpenRouter, Groq and local models through Ollama or LM Studio.",
+      "\"My turn\" mode: answers are generated only on demand, with an instant first suggestion, instead of a constant stream during busy calls.",
+      "Glass-style Chrome side panel for Google Meet, a work-brief import so suggestions can draw on the speaker's recent work, and right-to-left language support.",
+    ],
+    stack: ["Python", "aiohttp", "WebSockets", "MLX", "faster-whisper", "Claude API", "OpenAI API", "Gemini API", "Chrome extension"],
+    links: [{ label: "GitHub", href: "https://github.com/KianooshSoleimani/meeting-copilot" }],
+    branch: "oss",
+    featured: true,
+  },
+  {
     id: "rn-components",
     name: "React Native components on npm",
     owner: "Open source",
