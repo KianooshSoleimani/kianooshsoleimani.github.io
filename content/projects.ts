@@ -130,16 +130,4 @@ export const projects: Project[] = [
     ],
     branch: "oss",
   },
-  {
-    id: "vpn-tester",
-    name: "windscribe-vpn-tester",
-    owner: "Open source",
-    period: "2026",
-    role: "Author",
-    description: "Tests every Windscribe location and protocol for latency and reliability on macOS and Windows.",
-    highlights: [],
-    stack: ["Node.js"],
-    links: [{ label: "GitHub", href: "https://github.com/KianooshSoleimani/windscribe-vpn-tester" }],
-    branch: "oss",
-  },
 ];

@@ -11,11 +11,6 @@ export const certifications: Certification[] = [
     issuer: "Fanavaran Anisa",
     detail: "React and full-stack web development principles.",
   },
-  {
-    name: "Android Developer",
-    issuer: "Andishmand",
-    detail: "Android application development in Java.",
-  },
 ];
 
 export const languages: Language[] = [

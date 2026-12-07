@@ -9,7 +9,10 @@ import { extname, join, normalize } from "node:path";
 import { chromium } from "playwright";
 
 const OUT = join(process.cwd(), "out");
-const PDF = join(OUT, "Kianoosh-Soleimani-CV.pdf");
+const TARGETS = [
+  { route: "/cv/", file: "Kianoosh-Soleimani-CV.pdf", check: join(OUT, "cv", "index.html") },
+  { route: "/fa/cv/", file: "Kianoosh-Soleimani-CV-fa.pdf", check: join(OUT, "fa", "cv", "index.html") },
+];
 const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css",
@@ -25,9 +28,11 @@ const TYPES: Record<string, string> = {
   ".xml": "application/xml",
 };
 
-if (!existsSync(join(OUT, "cv", "index.html"))) {
-  console.error("out/cv/index.html not found — run `next build` first");
-  process.exit(1);
+for (const t of TARGETS) {
+  if (!existsSync(t.check)) {
+    console.error(`${t.check} not found — run \`next build\` first`);
+    process.exit(1);
+  }
 }
 
 const server = createServer((req, res) => {
@@ -54,16 +59,14 @@ try {
   const browser = await chromium.launch();
   const page = await browser.newPage();
   await page.emulateMedia({ media: "print", colorScheme: "light" });
-  await page.goto(`http://127.0.0.1:${port}/cv/`, { waitUntil: "networkidle" });
-  await page.pdf({
-    path: PDF,
-    format: "A4",
-    printBackground: true,
-    preferCSSPageSize: true,
-    displayHeaderFooter: false,
-  });
+  for (const t of TARGETS) {
+    await page.goto(`http://127.0.0.1:${port}${t.route}`, { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    const pdf = join(OUT, t.file);
+    await page.pdf({ path: pdf, format: "A4", printBackground: true, preferCSSPageSize: true, displayHeaderFooter: false });
+    console.log(`wrote ${pdf} (${(statSync(pdf).size / 1024).toFixed(0)} KB)`);
+  }
   await browser.close();
-  console.log(`wrote ${PDF} (${(statSync(PDF).size / 1024).toFixed(0)} KB)`);
 } finally {
   server.close();
 }

@@ -20,6 +20,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       alternates: { languages: { en: `${SITE_URL}/`, fa: `${SITE_URL}/fa/` } },
     },
-    { url: `${SITE_URL}/cv/`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    {
+      url: `${SITE_URL}/cv/`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+      alternates: { languages: { en: `${SITE_URL}/cv/`, fa: `${SITE_URL}/fa/cv/` } },
+    },
+    {
+      url: `${SITE_URL}/fa/cv/`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+      alternates: { languages: { en: `${SITE_URL}/cv/`, fa: `${SITE_URL}/fa/cv/` } },
+    },
   ];
 }

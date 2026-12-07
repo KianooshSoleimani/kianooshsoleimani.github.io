@@ -6,3 +6,5 @@ export { projects } from "./projects";
 export { education } from "./education";
 export { experience } from "./experience";
 export { certifications, languages } from "./credentials";
+export { cvEn, cvFa } from "./cv";
+export type { CvData, CvRole } from "./cv";

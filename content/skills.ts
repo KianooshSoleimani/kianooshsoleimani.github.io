@@ -31,6 +31,6 @@ export const skills: SkillGroup[] = [
   },
   {
     label: "Quality & Practice",
-    items: ["Functional programming (fp-ts, optics)", "Parse, don't validate", "Jest", "Unit & end-to-end testing", "Performance optimisation", "Code review", "Mentoring", "Agile / Scrum", "AI-assisted development (Claude, Copilot, Cursor)"],
+    items: ["Functional programming (fp-ts)", "Jest", "Unit & end-to-end testing", "Performance optimisation", "Code review & mentoring", "Agile / Scrum", "AI-assisted development (Claude, Copilot, Cursor)"],
   },
 ];

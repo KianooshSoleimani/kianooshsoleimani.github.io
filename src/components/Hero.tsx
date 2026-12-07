@@ -1,5 +1,7 @@
 import { profile } from "@content";
 import { CV_PDF } from "@/lib/site";
+import { RotatingWords } from "./RotatingWords";
+import { TechOrbit } from "./TechOrbit";
 
 function Stat({ value, label }: { value: string; label: string }) {
   return (
@@ -14,14 +16,17 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden">
       <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden />
-      <div className="container-x relative py-20 sm:py-28">
+      <div className="container-x relative grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="max-w-3xl">
           <p className="font-mono text-sm text-muted">
             <span className="text-accent">$</span> git log --graph --author=&quot;{profile.name}&quot;
           </p>
           <h1 className="mt-5 text-4xl font-semibold tracking-tight sm:text-6xl">{profile.name}</h1>
           <p className="mt-4 text-lg text-fg/90 sm:text-xl">{profile.headline}</p>
-          <p className="mt-3 max-w-2xl text-muted">{profile.subHeadline}</p>
+          <p className="mt-5 text-2xl font-medium tracking-tight sm:text-3xl">
+            I build <RotatingWords words={["web apps", "mobile apps", "backends", "AI features"]} />
+          </p>
+          <p className="mt-4 max-w-2xl text-muted">{profile.subHeadline}</p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -65,6 +70,7 @@ export function Hero() {
             {profile.location} · {profile.workingPattern}
           </p>
         </div>
+        <TechOrbit />
       </div>
     </section>
   );

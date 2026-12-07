@@ -3,7 +3,7 @@ import { Vazirmatn } from "next/font/google";
 import Link from "next/link";
 import { experience, profile } from "@content";
 import { JsonLd } from "@/components/JsonLd";
-import { CV_PDF, SITE_URL } from "@/lib/site";
+import { CV_PDF_FA, SITE_URL } from "@/lib/site";
 
 const vazir = Vazirmatn({ subsets: ["arabic", "latin"], display: "swap", weight: ["400", "500", "700"] });
 
@@ -33,7 +33,7 @@ export default function PersianPage() {
           <Link href="/" className="text-sm text-muted hover:text-fg" lang="en" dir="ltr">
             English →
           </Link>
-          <a href={CV_PDF} className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white">
+          <a href={CV_PDF_FA} className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white">
             دانلود رزومه (PDF)
           </a>
         </div>
@@ -78,8 +78,8 @@ export default function PersianPage() {
                 نسخه‌ی انگلیسی
               </Link>{" "}
               و{" "}
-              <Link href="/cv/" className="text-accent hover:underline">
-                رزومه
+              <Link href="/fa/cv/" className="text-accent hover:underline">
+                رزومه‌ی فارسی
               </Link>{" "}
               آمده است.
             </p>

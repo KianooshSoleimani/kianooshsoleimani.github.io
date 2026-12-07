@@ -123,3 +123,125 @@ body {
     text-decoration: none;
   }
 }
+
+/* ───────── CV (screen + print), shared by /cv/ and /fa/cv/ ───────── */
+.cv {
+  --cv-accent: #15803d;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--fg);
+}
+.cv a { color: inherit; }
+.cv-head { padding-bottom: 14px; border-bottom: 2px solid var(--cv-accent); }
+.cv-head h1 { font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+.cv-headline { margin-top: 6px; font-size: 14.5px; font-weight: 600; color: var(--cv-accent); }
+.cv-meta { margin-top: 6px; font-size: 12px; color: var(--muted); }
+.cv-meta + .cv-meta { margin-top: 2px; }
+.cv-meta i { font-style: normal; margin-inline: 0.55em; opacity: 0.6; }
+.cv section { margin-top: 20px; }
+.cv-h2 {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cv-accent);
+  padding-bottom: 4px;
+  margin-bottom: 9px;
+  border-bottom: 1px solid var(--border);
+}
+.cv[lang="fa"] .cv-h2 { font-size: 13px; }
+.cv-summary { max-width: 70ch; }
+.cv-role { margin-bottom: 15px; break-inside: avoid-page; }
+.cv-role-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; break-after: avoid; }
+.cv-role h3 { font-size: 13.5px; font-weight: 700; }
+.cv-sep { margin-inline: 0.45em; font-weight: 400; color: var(--muted); }
+.cv-company { font-weight: 700; }
+.cv-role time {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.cv-ctx { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+.cv-role ul { margin-top: 5px; padding-inline-start: 16px; list-style: disc; }
+.cv-role li { margin-top: 3px; padding-inline-start: 2px; }
+.cv-role li::marker { color: var(--cv-accent); }
+.cv-skills > div { display: grid; grid-template-columns: 132px 1fr; gap: 12px; padding: 2px 0; }
+.cv-skills dt { font-weight: 700; }
+.cv-plain { list-style: none; padding: 0; }
+.cv-plain li { margin-top: 4px; }
+.cv-links a { margin-inline-start: 10px; color: var(--cv-accent); font-weight: 600; font-size: 11.5px; }
+.cv-two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; break-inside: avoid; }
+@media (max-width: 640px) {
+  .cv-role-row { flex-direction: column; gap: 2px; }
+  .cv-skills > div { grid-template-columns: 1fr; gap: 0; }
+  .cv-two { grid-template-columns: 1fr; gap: 0; }
+}
+@media print {
+  .cv { font-size: 9.5pt; line-height: 1.4; --cv-accent: #166534; --fg: #111827; --muted: #4b5563; --border: #d1d5db; }
+  .cv-head h1 { font-size: 24pt; }
+  .cv-headline { font-size: 11.5pt; }
+  .cv-meta, .cv-ctx, .cv-role time { font-size: 8.6pt; }
+  .cv-meta i { margin-inline: 0.4em; }
+  .cv-h2 { font-size: 8.6pt; }
+  .cv[lang="fa"] .cv-h2 { font-size: 10.5pt; }
+  .cv-role h3 { font-size: 10.8pt; }
+  .cv section { margin-top: 12px; }
+  .cv-role { margin-bottom: 9px; }
+  .cv-role li { margin-top: 2px; }
+  .cv-head { padding-bottom: 10px; }
+  .cv-links a { font-size: 9pt; }
+  .cv-skills > div { grid-template-columns: 112px 1fr; }
+}
+
+/* Persian: Latin names, stacks and links sit on their own lines so bidi cannot interleave them */
+.cv[lang="fa"] .cv-proj li > span { display: block; }
+.cv[lang="fa"] .cv-proj .cv-links a { margin-inline-start: 0; margin-inline-end: 12px; }
+.cv[lang="fa"] .cv-plain .cv-links { display: block; text-align: right; }
+.cv[lang="fa"] .cv-plain .cv-links a { margin-inline-start: 0; margin-inline-end: 12px; }
+
+/* ───────── Motion: reveal, rotating word, tech orbit ───────── */
+.reveal { transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.reveal[data-state="hidden"] { opacity: 0; transform: translateY(18px); }
+.reveal[data-state="shown"] { opacity: 1; transform: none; }
+
+@keyframes word-in { from { opacity: 0; transform: translateY(0.5em); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.word-in { animation: word-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+@keyframes orbit-breathe { 0%, 100% { scale: 1.04; } 50% { scale: 1.12; } }
+@keyframes hub-pulse { 0%, 100% { box-shadow: 0 0 0 0 var(--ring); } 50% { box-shadow: 0 0 0 14px transparent; } }
+
+.orbit { container-type: inline-size; width: 100%; max-width: 420px; aspect-ratio: 1; margin-inline: auto; --r1: 24cqw; --r2: 40cqw; cursor: pointer; }
+.orbit-breathe { position: relative; width: 100%; height: 100%; scale: 1; transition: scale 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.orbit:hover .orbit-breathe, .orbit:focus-within .orbit-breathe { scale: 1.08; animation: orbit-breathe 3.2s ease-in-out 0.9s infinite; }
+.orbit-glow { position: absolute; inset: 14%; border-radius: 9999px; background: radial-gradient(closest-side, var(--accent-soft), transparent); filter: blur(10px); }
+.orbit-track { position: absolute; left: 50%; top: 50%; border: 1px dashed color-mix(in srgb, var(--border) 90%, var(--accent)); border-radius: 9999px; translate: -50% -50%; }
+.orbit-track-inner { width: calc(var(--r1) * 2); height: calc(var(--r1) * 2); }
+.orbit-track-outer { width: calc(var(--r2) * 2); height: calc(var(--r2) * 2); }
+.orbit-ring { position: absolute; inset: 0; animation: orbit-spin var(--dur) linear infinite; }
+.orbit:hover .orbit-ring, .orbit:focus-within .orbit-ring, .orbit:hover .orbit-keep, .orbit:focus-within .orbit-keep { animation-play-state: paused; }
+.orbit-slot { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.orbit-keep { animation: orbit-spin var(--dur) linear infinite; width: 0; height: 0; display: grid; place-items: center; }
+.orbit-node {
+  display: grid; place-items: center; flex: none;
+  width: 12cqw; height: 12cqw; min-width: 38px; min-height: 38px; border-radius: 9999px;
+  font: 600 clamp(11px, 3.2cqw, 14px) var(--font-jetbrains), ui-monospace, monospace; color: var(--fg);
+  background: color-mix(in srgb, var(--c) 16%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--c) 70%, transparent);
+  scale: 1; transition: scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, background 0.35s ease;
+  translate: -50% -50%; position: absolute;
+}
+.orbit-node:hover, .orbit-node:focus-visible { scale: 1.3; outline: none; background: color-mix(in srgb, var(--c) 32%, var(--card)); box-shadow: 0 6px 22px color-mix(in srgb, var(--c) 45%, transparent); z-index: 2; }
+.orbit-hub {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 26cqw; height: 26cqw; border-radius: 9999px;
+  display: grid; place-content: center; text-align: center; background: var(--card); border: 1px solid var(--border);
+  animation: hub-pulse 3.4s ease-in-out infinite;
+}
+.orbit-hub strong { font-size: clamp(12px, 3.6cqw, 17px); line-height: 1.15; transition: color 0.3s ease; }
+.orbit-hub small { margin-top: 2px; font: 500 clamp(9px, 2.2cqw, 11px) var(--font-jetbrains), ui-monospace, monospace; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring, .orbit-keep, .orbit-hub { animation: none !important; }
+  .orbit:hover .orbit-breathe { animation: none !important; }
+  .reveal[data-state="hidden"] { opacity: 1; transform: none; }
+}

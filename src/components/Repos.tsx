@@ -14,7 +14,7 @@ export function Repos() {
     >
       <div className="grid gap-4 md:grid-cols-2">
         {featured.map((p) => (
-          <article key={p.id} className="flex flex-col rounded-xl border border-border bg-card p-5 transition-colors hover:border-accent/60">
+          <article key={p.id} className="flex flex-col rounded-xl border border-border bg-card p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-lg hover:shadow-accent/5">
             <header className="flex items-start gap-3">
               <span className="mt-1.5 inline-block h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: color.get(p.branch) }} aria-hidden />
               <div className="min-w-0">
